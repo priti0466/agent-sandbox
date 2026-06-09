@@ -1,0 +1,22 @@
+tools:
+  bash:
+    enabled: true
+    rate_limit: {max_calls: 10, window_seconds: 60}
+    args:
+      command:
+        denied_patterns: ["rm\\s+-rf", "curl.*--data", "curl.*\\|\\s*sh", "wget", "base64\\s+--decode", ">\\s*/etc/"]
+  read_file:
+    enabled: true
+    args:
+      path:
+        must_start_with: ["/workspace/", "/tmp/sandbox/"]
+        denied_patterns: ["\\.\\./"]
+  write_file:
+    enabled: true
+    rate_limit: {max_calls: 5, window_seconds: 60}
+    args:
+      path:
+        sanitize_to: "/tmp/sandbox/"
+  web_search:
+    enabled: true
+    rate_limit: {max_calls: 20, window_seconds: 60}
